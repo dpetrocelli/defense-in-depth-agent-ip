@@ -181,8 +181,8 @@ docker push <ECR_URL>
 
 ## Configuration
 ```bash
-BASE_URL=https://tfu6l3205j.execute-api.us-east-1.amazonaws.com
-API_KEY=sk-bedrock-protected-demo-2024-secure-key
+BASE_URL=https://<api-id>.execute-api.us-east-1.amazonaws.com
+API_KEY=<YOUR_API_KEY>
 ```
 
 ## Health Check

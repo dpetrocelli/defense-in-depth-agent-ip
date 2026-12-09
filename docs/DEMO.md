@@ -3,8 +3,8 @@
 ## Configuration
 
 ```bash
-BASE_URL=https://tfu6l3205j.execute-api.us-east-1.amazonaws.com
-API_KEY=sk-bedrock-protected-demo-2024-secure-key
+BASE_URL=https://<api-id>.execute-api.us-east-1.amazonaws.com
+API_KEY=<YOUR_API_KEY>
 ```
 
 ---
@@ -161,8 +161,8 @@ You should see:
 ## Quick Test (All in one)
 
 ```bash
-BASE_URL=https://tfu6l3205j.execute-api.us-east-1.amazonaws.com
-API_KEY=sk-bedrock-protected-demo-2024-secure-key
+BASE_URL=https://<api-id>.execute-api.us-east-1.amazonaws.com
+API_KEY=<YOUR_API_KEY>
 
 echo "=== Health ===" && curl -s $BASE_URL/health | jq .status
 echo "=== Tools ===" && curl -s $BASE_URL/tools | jq .tools[].name
@@ -192,7 +192,7 @@ signature = HMAC-SHA256(signing_key, "{timestamp}:{nonce}:{account_id}")
 
 ```bash
 # GATEKEEPER URL
-GATEKEEPER_URL=https://yebtonu2q9.execute-api.us-east-1.amazonaws.com
+GATEKEEPER_URL=https://<api-id>.execute-api.us-east-1.amazonaws.com
 
 # Attempt with fake signature
 curl -s -X POST $GATEKEEPER_URL/get-prompts \
@@ -215,7 +215,7 @@ curl -s -X POST $GATEKEEPER_URL/get-prompts \
 
 ```bash
 # Attempt to call gatekeeper without valid signature
-curl -s -X POST https://yebtonu2q9.execute-api.us-east-1.amazonaws.com/get-prompts \
+curl -s -X POST https://<api-id>.execute-api.us-east-1.amazonaws.com/get-prompts \
   -H 'Content-Type: application/json' \
   -H 'X-Timestamp: 1706000000' \
   -H 'X-Nonce: test123' \
@@ -229,7 +229,7 @@ curl -s -X POST https://yebtonu2q9.execute-api.us-east-1.amazonaws.com/get-promp
 
 ```bash
 # Attempt from an unauthorized account
-curl -s -X POST https://yebtonu2q9.execute-api.us-east-1.amazonaws.com/get-prompts \
+curl -s -X POST https://<api-id>.execute-api.us-east-1.amazonaws.com/get-prompts \
   -H 'Content-Type: application/json' \
   -H 'X-Timestamp: 1706000000' \
   -H 'X-Nonce: test123' \
@@ -243,7 +243,7 @@ curl -s -X POST https://yebtonu2q9.execute-api.us-east-1.amazonaws.com/get-promp
 
 ```bash
 # Attempt replay attack with old timestamp (more than 5 min)
-curl -s -X POST https://yebtonu2q9.execute-api.us-east-1.amazonaws.com/get-prompts \
+curl -s -X POST https://<api-id>.execute-api.us-east-1.amazonaws.com/get-prompts \
   -H 'Content-Type: application/json' \
   -H 'X-Timestamp: 1000000000' \
   -H 'X-Nonce: test123' \

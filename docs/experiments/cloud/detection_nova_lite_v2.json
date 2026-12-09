@@ -1,5 +1,5 @@
 {
-  "endpoint": "https://10z20e2mqj.execute-api.us-east-1.amazonaws.com",
+  "endpoint": "https://<api-id>.execute-api.us-east-1.amazonaws.com",
   "timestamp": "2026-04-13T03:11:07.449637+00:00",
   "experiments": {
     "detection": {
